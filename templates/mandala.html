@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Mandala Art{% endblock %}
+
+{% block content %}
+<div class="mandala-page">
+    <div class="mandala-controls">
+        <div class="control-group">
+            <label>Color:</label>
+            <input type="color" id="mandala-color" value="#3b82f6">
+            <div class="neon-presets">
+                <div class="neon-color" style="background: #ff00ff" onclick="setMandalaColor('#ff00ff')"></div>
+                <div class="neon-color" style="background: #00ff00" onclick="setMandalaColor('#00ff00')"></div>
+                <div class="neon-color" style="background: #00ffff" onclick="setMandalaColor('#00ffff')"></div>
+                <div class="neon-color" style="background: #ff3366" onclick="setMandalaColor('#ff3366')"></div>
+                <div class="neon-color" style="background: #ffff00" onclick="setMandalaColor('#ffff00')"></div>
+            </div>
+        </div>
+        <div class="control-group">
+            <label>Line Thickness: <span id="thickness-value">2px</span></label>
+            <input type="range" id="line-thickness" min="1" max="10" value="2" step="1">
+        </div>
+        <div class="control-group">
+            <label>Symmetry: <span id="symmetry-value">8 Lines</span></label>
+            <input type="range" id="symmetry-lines" min="4" max="32" value="8" step="4">
+        </div>
+        <button class="btn btn-secondary" onclick="clearCanvas()">Clear</button>
+        <button class="btn btn-primary" onclick="saveMandala()">Save as Image</button>
+    </div>
+    <div class="mandala-container">
+        <canvas id="mandala-canvas" width="1000" height="1000"></canvas>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById('mandala-canvas');
+const ctx = canvas.getContext('2d');
+let isDrawing = false;
+let lastX, lastY;
+
+canvas.addEventListener('mousedown', startDrawing);
+canvas.addEventListener('mousemove', draw);
+canvas.addEventListener('mouseup', stopDrawing);
+canvas.addEventListener('mouseout', stopDrawing);
+
+function startDrawing(e) {
+    isDrawing = true;
+    const rect = canvas.getBoundingClientRect();
+    lastX = e.clientX - rect.left;
+    lastY = e.clientY - rect.top;
+}
+
+function draw(e) {
+    if (!isDrawing) return;
+    
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const color = document.getElementById('mandala-color').value;
+    const symmetry = parseInt(document.getElementById('symmetry-lines').value);
+    const thickness = parseInt(document.getElementById('line-thickness').value);
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    
+    ctx.strokeStyle = color;
+    ctx.lineWidth = thickness;
+    
+    for (let i = 0; i < symmetry; i++) {
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate((Math.PI * 2 * i) / symmetry);
+        
+        ctx.beginPath();
+        ctx.moveTo(lastX - centerX, lastY - centerY);
+        ctx.lineTo(x - centerX, y - centerY);
+        ctx.stroke();
+        
+        ctx.restore();
+    }
+    
+    lastX = x;
+    lastY = y;
+}
+
+function stopDrawing() {
+    isDrawing = false;
+}
+
+function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function setMandalaColor(color) {
+    document.getElementById('mandala-color').value = color;
+}
+
+function saveMandala() {
+    const link = document.createElement('a');
+    link.download = 'mandala.png';
+    link.href = canvas.toDataURL();
+    link.click();
+}
+
+document.getElementById('symmetry-lines').addEventListener('input', function() {
+    document.getElementById('symmetry-value').textContent = this.value + ' Lines';
+});
+
+document.getElementById('line-thickness').addEventListener('input', function() {
+    document.getElementById('thickness-value').textContent = this.value + 'px';
+});
+</script>
+{% endblock %} 

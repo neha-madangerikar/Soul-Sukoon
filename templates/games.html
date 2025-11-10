@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Wellness Games{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="games-container">
+        <div class="game-tabs">
+            <button class="tab-btn active" onclick="showGame('breathing')">Breathing Exercise</button>
+            <button class="tab-btn" onclick="showGame('wordScramble')">Word Scramble</button>
+        </div>
+        
+        <div id="breathing" class="game-content active">
+            <div class="game-card">
+                <h3>Breathing Exercise</h3>
+                <p>Follow the circle as it expands and contracts to practice deep breathing.</p>
+                <div class="breathing-controls">
+                    <button class="btn btn-primary" onclick="startBreathingGame()">Start</button>
+                    <button class="btn btn-secondary" onclick="stopBreathingGame()">Stop</button>
+                </div>
+                <div class="breathing-wrapper">
+                    <div id="breathing-circle" class="breathing-circle"></div>
+                    <div id="breathing-text" class="breathing-text">Breathe in... Breathe out...</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="wordScramble" class="game-content">
+            <div class="game-card centered-game">
+                <h3>Word Scramble</h3>
+                <p>Unscramble the letters to find the word related to emotions and well-being.</p>
+                <div class="word-scramble-container">
+                    <div id="scrambled-word" class="scrambled-word"></div>
+                    <input type="text" id="word-guess" placeholder="Type your answer" class="word-input">
+                    <button class="btn btn-primary" onclick="checkWord()">Check</button>
+                    <button class="btn btn-secondary" onclick="newWord()">New Word</button>
+                </div>
+                <div id="word-result" class="word-result"></div>
+                <div class="score-display">Score: <span id="word-score">0</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/games.js') }}"></script>
+<script>
+function showGame(gameId) {
+    document.querySelectorAll('.game-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    document.getElementById(gameId).classList.add('active');
+    
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.currentTarget.classList.add('active');
+}
+
+window.onload = function() {
+    const hash = window.location.hash;
+    if (hash) {
+        const gameId = hash.substring(1);
+        showGame(gameId);
+        document.querySelector(`[onclick="showGame('${gameId}')"]`).classList.add('active');
+    }
+    newWord();
+}
+</script>
+{% endblock %} 

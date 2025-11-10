@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Emotions{% endblock %}
+
+{% block content %}
+<div class="emotions-container">
+    <h2>How are you feeling today?</h2>
+    <div class="emotion-grid">
+        <a href="{{ url_for('recommendations', emotion='happy') }}" class="emotion-card">
+            <span class="emotion-icon">😊</span>
+            <span>Happy</span>
+        </a>
+        <a href="{{ url_for('recommendations', emotion='sad') }}" class="emotion-card">
+            <span class="emotion-icon">😢</span>
+            <span>Sad</span>
+        </a>
+        <a href="{{ url_for('recommendations', emotion='anger') }}" class="emotion-card">
+            <span class="emotion-icon">😠</span>
+            <span>Anger</span>
+        </a>
+        <a href="{{ url_for('recommendations', emotion='anxiety') }}" class="emotion-card">
+            <span class="emotion-icon">😰</span>
+            <span>Anxiety</span>
+        </a>
+        <a href="{{ url_for('recommendations', emotion='stress') }}" class="emotion-card">
+            <span class="emotion-icon">😫</span>
+            <span>Stress</span>
+        </a>
+        <a href="{{ url_for('recommendations', emotion='frustration') }}" class="emotion-card">
+            <span class="emotion-icon">😤</span>
+            <span>Frustration</span>
+        </a>
+    </div>
+</div>
+{% endblock %} 
