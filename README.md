@@ -1,6 +1,6 @@
 # Soul Sukoon
 
-Soul Sukoon  is an emotionally-centered web platform created to help individuals understand, express, and heal themselves in a safe, supportive environment. Built by students who found journaling and music essential for emotional well-being, Soul Sukoon brings together self-reflection tools, creativity, and expert guidance all in one place.
+Soul Sukoon 🩵 is an emotionally-centered web platform created to help individuals understand, express, and heal themselves in a safe, supportive environment. Built by students who found journaling and music essential for emotional well-being, Soul Sukoon brings together self-reflection tools, creativity, and expert guidance all in one place.
 
 ---
 
@@ -12,15 +12,15 @@ In a world where genuine listeners are few, Soul Sukoon fosters a space for self
 
 ## Key Features
 
-- **Self-Journaling:** Write and reflect to process emotions.
-- **Mood-Based Music Suggestions:** Get personalized tracks to suit your feelings.
-- **Digital Mandala Drawing & Scribbling:** Relax and unwind through creative expression.
-- **‘Smash the Wall’ Simulation:** Safely release stress and anger in a virtual setting.
-- **Guided Meditation & Yoga:** Find calm with traditional mindfulness techniques.
-- **Motivational & Self-Exploration Videos:** Explore and strengthen your inner self.
-- **Expert Emotional Well-Being Articles:** Read trusted advice from sources like Healthline.
-- **Breathing Technique Simulation:** Learn and practice calming breathwork.
-- **Scramble Game for Emotional Vocabulary:** Enhance emotional literacy in a fun, interactive way.
+- ✍️**Self-Journaling:** Write and reflect to process emotions.
+- 🎵**Mood-Based Music Suggestions:** Get personalized tracks to suit your feelings.
+- 🖌️**Digital Mandala Drawing & Scribbling:** Relax and unwind through creative expression.
+- 🧱 **‘Smash the Wall’ Simulation:** Safely release stress and anger in a virtual setting.
+- 🧘‍♀️**Guided Meditation & Yoga:** Find calm with traditional mindfulness techniques.
+- ✨**Motivational & Self-Exploration Videos:** Explore and strengthen your inner self.
+- 💝**Expert Emotional Well-Being Articles:** Read trusted advice from sources like Healthline.
+- 🍃**Breathing Technique Simulation:** Learn and practice calming breathwork.
+- 🎮**Scramble Game for Emotional Vocabulary:** Enhance emotional literacy in a fun, interactive way.
 
 ---
 
