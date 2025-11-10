@@ -39,8 +39,6 @@ In a world where genuine listeners are few, Soul Sukoon fosters a space for self
 
 ## Directory Structure
 
-## Directory Structure
-
 - app.py
 - Procfile
 - railway.json
